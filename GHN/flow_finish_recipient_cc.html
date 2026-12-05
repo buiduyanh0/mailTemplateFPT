@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quyết định nghỉ việc</title>
+    <style>
+        @media only screen and (max-width: 820px) {
+            .wrap { width: 100% !important; max-width: 100% !important; }
+            .px { padding-left: 16px !important; padding-right: 16px !important; }
+            .box { padding: 16px !important; }
+        }
+    </style>
+</head>
+<body style="margin:0;padding:0;background-color:#ffffff;font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased;-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:100%;background-color:#ffffff;">
+    <tr>
+        <td align="center" style="padding:0;">
+            <table role="presentation" class="wrap" width="800" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:800px;max-width:800px;background-color:#ffffff;margin:0 auto;">
+
+                <!--/* ===== HEADER ===== */-->
+                <tr>
+                    <td align="center" style="padding-top:16px;text-align:center;">
+                        <img src="https://raw.githubusercontent.com/buiduyanh0/image-econtract/main/Group_1_GHN_replaced.png"
+                             alt="GHN" width="712" border="0"
+                             style="display:block;width:89%;max-width:712px;height:auto;margin:0 auto;border:0;outline:none;text-decoration:none;">
+                    </td>
+                </tr>
+
+                <!--/* ===== NỘI DUNG ===== */-->
+                <tr>
+                    <td class="px" style="padding:16px 5% 24px;">
+
+                        <h1 style="margin:0 0 10px;font-size:18px;line-height:24px;font-weight:bold;color:#121E28;"
+                            th:text="|Chào Anh/Chị ${rcpName},|">Chào Anh/Chị Nguyễn Văn A,</h1>
+
+                        <!--/* #F4F5FB = rgba(233,234,247,0.5) trên nền trắng (Outlook không hỗ trợ rgba) */-->
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F4F5FB" style="width:100%;background-color:#F4F5FB;">
+                            <tr>
+                                <td class="box" style="padding:20px;font-size:14px;line-height:20px;color:#121E28;text-align:left;">
+
+                                    <th:block th:if="${envStatus == 'completed'}"
+                                              th:with="hasInternal=${!#strings.isEmpty(baseUrlInternal) and baseUrlInternal != 'null'}">
+
+                                        <p style="margin:0 0 10px;font-size:14px;line-height:20px;color:#121E28;">
+                                            Khối Nhân lực gửi đến Anh/Chị Quyết định nghỉ việc để lưu trữ và sử dụng khi cần thiết với thông tin mã truy cập như sau: <b th:text="${password}">ABC123</b>.
+                                        </p>
+
+                                        <p style="margin:0 0 16px;font-size:14px;line-height:20px;color:#121E28;">
+                                            Anh/Chị vui lòng chọn vào nút <b>"Tải tài liệu"</b> bên dưới và sử dụng email của Anh/Chị cùng mật khẩu được cung cấp trong email này để thực hiện đăng nhập.
+                                        </p>
+
+                                        <!--/* Nút dạng table: Outlook nhận padding/nền trên td, không nhận trên <a> */-->
+                                        <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto 24px;">
+                                            <tr>
+                                                <td align="center" bgcolor="#ff8600" style="padding:6px 20px;border-radius:4px;background-color:#ff8600;">
+                                                    <a href="#" target="_blank"
+                                                       th:href="${hasInternal} ? ${baseUrlInternal} : @{|${baseUrl}/fi/${envId}/${rcpId}/act|}"
+                                                       style="display:inline-block;font-size:14px;line-height:24px;font-weight:bold;color:#ffffff;text-decoration:none;">TẢI TÀI LIỆU</a>
+                                                </td>
+                                            </tr>
+                                        </table>
+
+                                        <p style="margin:0 0 6px;font-size:14px;line-height:20px;font-weight:bold;color:#121E28;">
+                                            1. Thông tin về sổ và tờ rời BHXH
+                                        </p>
+                                        <p style="margin:0 0 16px;font-size:14px;line-height:20px;color:#121E28;">
+                                            Hiện nay, cơ quan BHXH đang triển khai cấp sổ và tờ rời BHXH dưới hình thức điện tử. Do đó, cơ quan BHXH sẽ không cấp và trả hồ sơ bản giấy như trước đây.
+                                        </p>
+
+                                        <p style="margin:0 0 6px;font-size:14px;line-height:20px;font-weight:bold;color:#121E28;">
+                                            2. Hướng dẫn tra cứu hồ sơ BHXH điện tử
+                                        </p>
+                                        <p style="margin:0 0 6px;font-size:14px;line-height:20px;color:#121E28;">
+                                            Anh/Chị vui lòng thực hiện theo các bước sau:
+                                        </p>
+                                        <p style="margin:0 0 4px;padding-left:12px;font-size:14px;line-height:20px;color:#121E28;">
+                                            <b>Bước 1:</b> Đăng nhập vào ứng dụng VssID - mục "QL cá nhân"
+                                        </p>
+                                        <p style="margin:0 0 4px;padding-left:12px;font-size:14px;line-height:20px;color:#121E28;">
+                                            <b>Bước 2:</b> Chọn mục “Sổ BHXH bản điện tử”.
+                                        </p>
+                                        <p style="margin:0 0 10px;padding-left:12px;font-size:14px;line-height:20px;color:#121E28;">
+                                            <b>Bước 3:</b> Kiểm tra thông tin sổ và tờ rời BHXH điện tử.
+                                        </p>
+                                        <p style="margin:0 0 16px;font-size:14px;line-height:20px;color:#121E28;">
+                                            Thông tin hồ sơ BHXH điện tử sẽ được cập nhật trên ứng dụng VssID sau khi cơ quan BHXH hoàn tất quá trình xử lý hồ sơ.
+                                        </p>
+
+                                        <p style="margin:0 0 16px;font-size:14px;line-height:20px;color:#121E28;">
+                                            Nếu có thắc mắc hoặc cần hỗ trợ thêm, Anh/Chị vui lòng liên hệ qua email: <a href="mailto:exp.cnb@ghn.vn" style="color:#ff8600;font-weight:bold;text-decoration:none;">exp.cnb@ghn.vn</a>.
+                                        </p>
+                                    </th:block>
+
+                                    <p style="margin:0 0 4px;font-size:14px;line-height:20px;color:#121E28;">Trân trọng cảm ơn Anh/Chị,</p>
+                                    <p style="margin:0;font-size:14px;line-height:20px;font-weight:bold;color:#121E28;" th:text="${orgName}">Tên công ty</p>
+
+                                </td>
+                            </tr>
+                        </table>
+
+                    </td>
+                </tr>
+
+            </table>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
