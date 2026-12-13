@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta name="viewport" content="width=device-width">
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>Kyta Platform - Cảnh báo SLA</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #FFFFFF; font-family: Arial, Helvetica, sans-serif; -webkit-font-smoothing: antialiased; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+
+<!--
+  Biến Thymeleaf:
+    ruleCode          Mã quy tắc              VD: SLA_DUYET_HD
+    ruleName          Tên quy tắc             VD: Thời gian duyệt hợp đồng
+    slaStatus         Mã trạng thái           violated | warning | (khác: hiện nguyên giá trị)
+    changedAt         Thời điểm chuyển trạng thái (chuỗi đã format)   VD: 09/12/2026 14:05
+    metricName        Chỉ số theo dõi         VD: Thời gian duyệt trung bình
+    actualValue       Giá trị thực tế         VD: 52.5 giờ
+    threshold         Ngưỡng SLA              VD: ≤ 48 giờ
+    warningLevel      Mức cảnh báo            VD: 40 giờ
+    complianceRate    Tỷ lệ tuân thủ          VD: 91.2%
+    evaluationPeriod  Kỳ đánh giá             VD: Tháng này (01/12/2026 - 09/12/2026)
+    actionName        Hành động xử lý         VD: Báo trưởng phòng pháp chế
+    ruleUrl           Link nút "Xem quy tắc SLA"
+-->
+
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse; background-color: #FFFFFF;">
+  <tr>
+    <td align="center" style="padding: 0;">
+
+      <!-- CONTAINER 800px -->
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="800" style="width: 100%; max-width: 800px; border-collapse: collapse; background-color: #FFFFFF;">
+
+        <!-- ===== HEADER (logo giống mail eBooking) ===== -->
+        <tr>
+          <td style="padding: 0; line-height: 0;">
+            <img src="https://i.imgur.com/4NFT8F6.png" width="800" alt="KYTA Platform"
+                 style="display: block; width: 100%; max-width: 800px; height: auto; border: 0; outline: none; text-decoration: none;">
+          </td>
+        </tr>
+
+        <!-- ===== GREETING + INTRO ===== -->
+        <tr>
+          <td style="padding: 36px 36px 0 36px;">
+            <h1 style="margin: 0 0 12px 0; font-family: Arial, Helvetica, sans-serif; font-size: 22px; line-height: 28px; font-weight: bold; color: #6F2CED;">Kính gửi Quý khách</h1>
+            <p style="margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 22px; color: #1A365F;">
+              Cảm ơn quý khách đã sử dụng dịch vụ của <b>KYTA Platform</b><br>
+              Chúng tôi liên lạc với quý khách để thông báo quy tắc SLA
+              <b th:text="${ruleName}">Thời gian duyệt hợp đồng</b>
+              đã chuyển sang trạng thái
+              <b style="color: #D92D20;"
+                 th:styleappend="${slaStatus == 'violated' ? 'color: #D92D20;' : (slaStatus == 'warning' ? 'color: #DC6803;' : 'color: #1A365F;')}"
+                 th:text="${slaStatus == 'violated' ? 'Vi phạm' : (slaStatus == 'warning' ? 'Cảnh báo' : slaStatus)}">Vi phạm</b>
+              vào lúc <b th:text="${changedAt}">09/12/2026 14:05</b>
+            </p>
+          </td>
+        </tr>
+
+        <!-- ===== SLA INFO BOX ===== -->
+        <tr>
+          <td style="padding: 32px 34px 0 34px;">
+            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse; background-color: #EDF2FD;">
+              <tr>
+                <td style="padding: 32px 30px 32px 30px;">
+
+                  <p style="margin: 0 0 24px 0; font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 22px; font-weight: bold; color: #6F2CED;">THÔNG TIN CẢNH BÁO SLA</p>
+
+                  <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
+                    <!-- Row 1 -->
+                    <tr>
+                      <td width="50%" valign="top" style="width: 50%; padding: 0 12px 24px 0; font-family: Arial, Helvetica, sans-serif;">
+                        <p style="margin: 0 0 4px 0; font-size: 14px; line-height: 20px; color: #424242;">Mã quy tắc</p>
+                        <p style="margin: 0; font-size: 15px; line-height: 22px; font-weight: bold; color: #111111;" th:text="${ruleCode}">SLA_DUYET_HD</p>
+                      </td>
+                      <td width="50%" valign="top" style="width: 50%; padding: 0 0 24px 12px; font-family: Arial, Helvetica, sans-serif;">
+                        <p style="margin: 0 0 4px 0; font-size: 14px; line-height: 20px; color: #424242;">Trạng thái</p>
+                        <p style="margin: 0; font-size: 15px; line-height: 22px; font-weight: bold; color: #D92D20;"
+                           th:styleappend="${slaStatus == 'violated' ? 'color: #D92D20;' : (slaStatus == 'warning' ? 'color: #DC6803;' : 'color: #111111;')}"
+                           th:text="${slaStatus == 'violated' ? 'Vi phạm' : (slaStatus == 'warning' ? 'Cảnh báo' : slaStatus)}">Vi phạm</p>
+                      </td>
+                    </tr>
+                    <!-- Row 2 -->
+                    <tr>
+                      <td width="50%" valign="top" style="width: 50%; padding: 0 12px 24px 0; font-family: Arial, Helvetica, sans-serif;">
+                        <p style="margin: 0 0 4px 0; font-size: 14px; line-height: 20px; color: #424242;">Tên quy tắc</p>
+                        <p style="margin: 0; font-size: 15px; line-height: 22px; font-weight: bold; color: #111111;" th:text="${ruleName}">Thời gian duyệt hợp đồng</p>
+                      </td>
+                      <td width="50%" valign="top" style="width: 50%; padding: 0 0 24px 12px; font-family: Arial, Helvetica, sans-serif;">
+                        <p style="margin: 0 0 4px 0; font-size: 14px; line-height: 20px; color: #424242;">Chỉ số theo dõi</p>
+                        <p style="margin: 0; font-size: 15px; line-height: 22px; font-weight: bold; color: #111111;" th:text="${metricName}">Thời gian duyệt trung bình</p>
+                      </td>
+                    </tr>
+                    <!-- Row 3 -->
+                    <tr>
+                      <td width="50%" valign="top" style="width: 50%; padding: 0 12px 24px 0; font-family: Arial, Helvetica, sans-serif;">
+                        <p style="margin: 0 0 4px 0; font-size: 14px; line-height: 20px; color: #424242;">Giá trị thực tế</p>
+                        <p style="margin: 0; font-size: 15px; line-height: 22px; font-weight: bold; color: #D92D20;"
+                           th:styleappend="${slaStatus == 'violated' ? 'color: #D92D20;' : (slaStatus == 'warning' ? 'color: #DC6803;' : 'color: #111111;')}"
+                           th:text="${actualValue}">52.5 giờ</p>
+                      </td>
+                      <td width="50%" valign="top" style="width: 50%; padding: 0 0 24px 12px; font-family: Arial, Helvetica, sans-serif;">
+                        <p style="margin: 0 0 4px 0; font-size: 14px; line-height: 20px; color: #424242;">Ngưỡng SLA</p>
+                        <p style="margin: 0; font-size: 15px; line-height: 22px; font-weight: bold; color: #111111;" th:text="${threshold}">≤ 48 giờ</p>
+                      </td>
+                    </tr>
+                    <!-- Row 4 -->
+                    <tr>
+                      <td width="50%" valign="top" style="width: 50%; padding: 0 12px 24px 0; font-family: Arial, Helvetica, sans-serif;">
+                        <p style="margin: 0 0 4px 0; font-size: 14px; line-height: 20px; color: #424242;">Mức cảnh báo</p>
+                        <p style="margin: 0; font-size: 15px; line-height: 22px; font-weight: bold; color: #111111;" th:text="${warningLevel}">40 giờ</p>
+                      </td>
+                      <td width="50%" valign="top" style="width: 50%; padding: 0 0 24px 12px; font-family: Arial, Helvetica, sans-serif;">
+                        <p style="margin: 0 0 4px 0; font-size: 14px; line-height: 20px; color: #424242;">Tỷ lệ tuân thủ</p>
+                        <p style="margin: 0; font-size: 15px; line-height: 22px; font-weight: bold; color: #111111;" th:text="${complianceRate}">91.2%</p>
+                      </td>
+                    </tr>
+                    <!-- Row 5 (full width) -->
+                    <tr>
+                      <td colspan="2" valign="top" style="padding: 0 0 24px 0; font-family: Arial, Helvetica, sans-serif;">
+                        <p style="margin: 0 0 4px 0; font-size: 14px; line-height: 20px; color: #424242;">Kỳ đánh giá</p>
+                        <p style="margin: 0; font-size: 15px; line-height: 22px; font-weight: bold; color: #111111;" th:text="${evaluationPeriod}">Tháng này (01/12/2026 - 09/12/2026)</p>
+                      </td>
+                    </tr>
+                    <!-- Row 6 (full width) -->
+                    <tr>
+                      <td colspan="2" valign="top" style="padding: 0 0 32px 0; font-family: Arial, Helvetica, sans-serif;">
+                        <p style="margin: 0 0 4px 0; font-size: 14px; line-height: 20px; color: #424242;">Hành động xử lý</p>
+                        <p style="margin: 0; font-size: 15px; line-height: 22px; font-weight: bold; color: #111111;" th:text="${actionName}">Báo trưởng phòng pháp chế</p>
+                      </td>
+                    </tr>
+                    <!-- Button -->
+                    <tr>
+                      <td colspan="2" align="center" style="padding: 0;">
+                        <a href="#" th:href="${ruleUrl}"
+                           style="display: inline-block; padding: 11px 24px; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 20px; font-weight: normal; color: #6F2CED; text-decoration: none; background-color: #D8EAFB; background-image: linear-gradient(90deg, #D5F5EA 0%, #C9E4FA 50%, #E4DCFE 100%);">Xem quy tắc SLA</a>
+                      </td>
+                    </tr>
+                  </table>
+
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- ===== FOOTER ===== -->
+        <tr>
+          <td style="padding: 32px 34px 40px 34px; font-family: Arial, Helvetica, sans-serif;">
+            <p style="margin: 0 0 8px 0; font-size: 16px; line-height: 22px; font-weight: bold; color: #111111;">KHÔNG CHIA SẺ</p>
+            <p style="margin: 0 0 20px 0; font-size: 14px; line-height: 22px; color: #6B7280;">Email này chứa thông tin nội bộ của Kyta Platform, vui lòng không chia sẻ email này với người khác</p>
+            <p style="margin: 0 0 8px 0; font-size: 16px; line-height: 22px; font-weight: bold; color: #111111;">GIỚI THIỆU</p>
+            <p style="margin: 0; font-size: 14px; line-height: 22px; color: #6B7280;">Kyta Platform là nền tảng định danh và ký kết điện tử. Cung cấp nhiều dịch vụ liên quan đến ký kết hợp đồng điện tử. Sản phẩm an toàn, bảo mật, đảm bảo tính pháp lý</p>
+          </td>
+        </tr>
+
+      </table>
+
+    </td>
+  </tr>
+</table>
+</body>
+</html>

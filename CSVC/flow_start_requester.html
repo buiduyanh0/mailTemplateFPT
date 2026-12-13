@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta name="viewport" content="width=device-width">
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>CSVC Email</title>
+</head>
+
+<body class="" style="background-color: #E5E5E5;font-family: sans-serif;-webkit-font-smoothing: antialiased;font-size: 12px;line-height: 1.4;margin: 0;padding: 0;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" class="body" style="border-collapse: separate;mso-table-lspace: 0pt;mso-table-rspace: 0pt;width: 100%;padding: 0;background-color: #ffffff;">
+  <tbody>
+  <tr>
+    <td style="font-family: sans-serif; font-size: 12px; vertical-align: top;">&nbsp;</td>
+    <td class="container" style="font-family: sans-serif;font-size: 12px;vertical-align: top;display: block;margin: 0 auto;max-width: 800px;padding: 0;width: 800px;">
+      <div class="content" style="box-sizing: border-box;display: block;Margin: 0;max-width: 800px;padding: 0;">
+
+        <!-- START CENTERED WHITE CONTAINER -->
+        <table class="main" style="border-collapse: separate; mso-table-lspace: 0pt; mso-table-rspace: 0pt; width: 100%; background: #ffffff; border-radius: 3px;">
+
+          <!-- HEADER LOGO (giống CSVC recipient_start) -->
+          <tr>
+            <td align="center" style="padding: 10px 15px 0 15px;">
+              <img src="https://raw.githubusercontent.com/buiduyanh0/image-econtract/main/CSVC_Logo.png" alt="CSVC Logo" style="max-width: 220px; height: auto; display: block; margin: 0 auto;">
+            </td>
+          </tr>
+
+          <!-- START MAIN CONTENT AREA -->
+          <tr>
+            <td class="wrapper" style="font-family: sans-serif; font-size: 12px; vertical-align: top; box-sizing: border-box; padding: 5%;padding-bottom: 0;">
+              <table border="0" cellpadding="0" cellspacing="0" style="border-collapse: separate; mso-table-lspace: 0pt; mso-table-rspace: 0pt; width: 100%;">
+                <tr>
+                  <td style="font-family: sans-serif; font-size: 12px; vertical-align: top;">
+                    <h1 style="
+                                                font-weight: bold;
+                                                font-size: 18px;
+                                                line-height: 24px;
+                                                color: #2E6CF6;
+                                                margin-bottom: 24px;
+                                                margin-top: 0;
+                                            "
+                        th:with="rcpNameMail=(@{|Xin chào / Hi ${rqtMail}|})"  th:text="${rcpNameMail}"
+                    >Xin chào / Hi Nguyễn Văn A,</h1>
+                    <div style="background: rgba(233, 234, 247, 0.5);margin-bottom: 16px;text-align: center;padding-top: 24px;">
+                      <p style="
+                                                font-weight: 500;
+                                                margin-top: 0;
+                                                margin-bottom: 16px;
+                                                font-size: 14px;
+                                                line-height: 20px;
+                                                color: #121E28;
+                                                    "> Tài liệu của bạn / Your document:  <br><span style="color: #2E6CF6;" th:with="nameEnv=(@{| ${envName} |})" th:text="${nameEnv}" ><b>Hợp đồng công nghệ thông 2019</b></span></p>
+                      <p style="
+                                                    font-weight: bold;
+                                                    font-size: 22px;
+                                                    line-height: 24px;
+                                                    color: #121E28;
+                                                    margin-top: 0;
+                                                    margin-bottom: 32px;"
+                      >ĐÃ BẮT ĐẦU / STARTED</p>
+                      <br>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- FOOTER / SECURITY NOTICE BOX (giống CSVC recipient_start) -->
+          <tr>
+            <td style="padding: 20px 5% 5% 5%;">
+              <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; border: 1px solid #b97a7a; background-color: #FDF8F8; padding: 12px;">
+                <tr>
+                  <td style="font-family: sans-serif; font-size: 11px; color: #333333; line-height: 1.5;">
+                    <p style="margin-top: 0; margin-bottom: 8px;">
+                      <strong style="color: #8b0000;">Confidential Notice / Thông báo Bảo mật:</strong><br>
+                      <span style="color: #2b4c7e;">This email and any attachments may contain confidential information and are intended solely for the designated recipient. If you are not the intended recipient, please notify the sender immediately and delete this email from your system. Any disclosure, copying, distribution, or use of the information contained in this email is prohibited.</span><br>
+                      <em style="color: #555555;">Email này và bất kỳ tệp đính kèm nào có thể chứa thông tin bảo mật và chỉ dành cho người nhận được chỉ định. Nếu bạn không phải là người nhận được chỉ định, vui lòng thông báo cho người gửi ngay lập tức và xóa email này khỏi hệ thống của bạn. Bất kỳ việc tiết lộ, sao chép, phân phối hoặc sử dụng nào khác đối với thông tin trong email này đều bị nghiêm cấm.</em>
+                    </p>
+                    <p style="margin-top: 10px; margin-bottom: 0;">
+                      <strong style="color: #8b0000;">Security Reminder / Lưu ý về Bảo mật:</strong>
+                    </p>
+                    <ul style="margin: 5px 0 0 15px; padding: 0; color: #333333;">
+                      <li>- Do not share your login credentials or passwords with anyone / <em>Không chia sẻ thông tin đăng nhập hoặc mật khẩu của bạn với bất kỳ ai.</em></li>
+                      <li>- Be cautious of emails requesting personal or confidential information / <em>Cẩn thận với các email yêu cầu cung cấp thông tin cá nhân hoặc thông tin bảo mật.</em></li>
+                      <li>- Report any suspicious activity to the IT department immediately / <em>Báo cáo ngay lập tức bất kỳ hoạt động đáng ngờ nào đến bộ phận IT.</em></li>
+                    </ul>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- END MAIN CONTENT AREA -->
+        </table>
+
+        <!-- END CENTERED WHITE CONTAINER -->
+      </div>
+    </td>
+    <td style="font-family: sans-serif; font-size: 12px; vertical-align: top;">&nbsp;</td>
+  </tr>
+  </tbody>
+</table>
+</body>
+
+</html>
