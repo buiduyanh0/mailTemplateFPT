@@ -43,7 +43,7 @@
 
                                 <p style="font-size: 13px; line-height: 22px; color: #121E28; margin-top: 0; margin-bottom: 16px;">
                                     - Tên tài liệu/<span style="color: #2E6CF6; font-style: italic;"> Document name:</span> <b style="color: #121E28;" th:text="${envName}">Hợp đồng lao động 2025</b><br>
-                                    - Trạng thái kết thúc/<span style="color: #2E6CF6; font-style: italic;"> Status:</span> <b style="color: #2E6CF6;">Hoàn thành/<span style="font-style: italic;">Signed</span></b><br>
+                                    - Trạng thái kết thúc/<span style="color: #2E6CF6; font-style: italic;"> Status:</span> <b style="color: #2E6CF6;">Hoàn thành /<span style="font-style: italic;"> Signed</span></b><br>
                                     - Link tải tài liệu/<span style="color: #2E6CF6; font-style: italic;"> Download link:</span> <a th:with="url=(@{|${baseUrl}/fi/${envId}/${rcpId}/act|})" th:href="${url}" th:text="${url}" style="color: #2E6CF6; text-decoration: underline;">https://econtract.fpt.com.vn/...</a><br>
                                     - Mã truy cập/<span style="color: #2E6CF6; font-style: italic;"> Access code:</span> <span style="color: #121E28;" th:text="${password}">fptsoft</span>
                                 </p>
@@ -78,11 +78,12 @@
                                     - ID tài liệu/<span style="color: #2E6CF6; font-style: italic;"> Document ID:</span> <span style="color: #121E28;" th:text="${envId}">123456</span><br>
                                     - Trạng thái kết thúc/<span style="color: #2E6CF6; font-style: italic;"> Status:</span> <b style="color: #D93025;">Quá hạn/<span style="font-style: italic;">Expired</span></b>
                                 </p>
-
-                                <p style="font-size: 13px; line-height: 20px; color: #121E28; margin-top: 0; margin-bottom: 16px;">
-                                    Vui lòng liên hệ Phòng Dịch vụ Nhân sự (PSS) qua email <a href="mailto:VN.HRSS.Supports@homecredit.vn" style="color: #2E6CF6; text-decoration: none;">VN.HRSS.Supports@homecredit.vn</a> để được hỗ trợ gia hạn/<span style="color: #2E6CF6; font-style: italic;"> Please contact the PSS Team via <a href="mailto:VN.HRSS.Supports@homecredit.vn" style="color: #2E6CF6; text-decoration: none;">VN.HRSS.Supports@homecredit.vn</a> for further support.</span>
-                                </p>
                             </div>
+
+                            <!-- ===== LIÊN HỆ PSS: dùng chung cho Bị từ chối / Bị hủy / Quá hạn ===== -->
+                            <p th:if="${envStatus == 'rejected' || envStatus == 'voided' || envStatus == 'overdue'}" style="font-size: 13px; line-height: 20px; color: #121E28; margin-top: 0; margin-bottom: 16px;">
+                                Vui lòng liên hệ Phòng Dịch vụ Nhân sự (PSS) qua email <a href="mailto:VN.HRSS.Supports@homecredit.vn" style="color: #2E6CF6; text-decoration: none;">VN.HRSS.Supports@homecredit.vn</a> để được hỗ trợ gia hạn/<span style="color: #2E6CF6; font-style: italic;"> Please contact the PSS Team via <a href="mailto:VN.HRSS.Supports@homecredit.vn" style="color: #2E6CF6; text-decoration: none;">VN.HRSS.Supports@homecredit.vn</a> for further support.</span>
+                            </p>
 
                             <!-- CHỮ KÝ -->
                             <p style="font-size: 13px; line-height: 20px; color: #121E28; margin-top: 24px; margin-bottom: 16px;">

@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <!--
-    Template : recipient_start / recipient
+    Template : daily_alert / recipient (NTF-004 - Signing reminder)
     Khách hàng: Home Credit Vietnam (HCVN)
-    Gửi khi  : đến phiên xử lý của người ký trong luồng
+    Gửi khi  : nhắc hằng ngày khi tài liệu còn chờ ký/xác nhận (bắt đầu sau 1 ngày kể từ ngày tạo)
     Biến     : rcpName, envName, baseUrl, envId, rcpId, password, baseUrlInternal
     TODO     : gắn link cho "Hướng Dẫn Ký Tài Liệu Trực Tuyến" và "trang Trợ giúp" khi HCVN cung cấp
 -->
@@ -25,10 +25,10 @@
                         Xin chào/<span style="color: #2E6CF6; font-style: italic;">Dear</span> <span th:text="${rcpName}">{Employee Name}</span>,
                     </p>
 
-                    <!-- LỜI DẪN -->
+                    <!-- LỜI DẪN (nhắc ký) -->
                     <p style="margin-top: 0; margin-bottom: 12px;">
-                        Bạn có một tài liệu đã sẵn sàng để ký/xác nhận. Vui lòng truy cập vào hệ thống FPT.eContract theo hướng dẫn sau/
-                        <span style="color: #2E6CF6; font-style: italic;"> You have a document that need to be signed. Please access to FPT.eContract and note the following steps:</span>
+                        Bạn vẫn chưa ký/xác nhận tài liệu. Vui lòng truy cập vào hệ thống FPT.eContract theo hướng dẫn sau để hoàn tất quy trình/
+                        <span style="color: #2E6CF6; font-style: italic;"> You have a document that need to be signed. Please access to FPT.eContract and note the following steps</span>:
                     </p>
 
                     <!-- NGƯỜI KÝ BÊN NGOÀI: 3 BƯỚC -->
@@ -36,27 +36,27 @@
                         
                         <!-- BƯỚC 1 -->
                         <p style="margin-top: 0; margin-bottom: 8px;">
-                            <b>Bước 1/</b> <b style="color: #2E6CF6; font-style: italic;">Step 1:</b>
-                            Truy cập vào link/ <span style="color: #2E6CF6; font-style: italic;">Access to: </span>
+                            <b style="text-decoration: underline;">Bước 1/</b> <b style="color: #2E6CF6; font-style: italic; text-decoration: underline;">Step 1</b>:
+                            Truy cập vào link/ <span style="color: #2E6CF6; font-style: italic;">Access to</span>:
                             <a th:with="url=(@{|${baseUrl}/fi/${envId}/${rcpId}/act|})" th:href="${url}" style="color: #2E6CF6; font-weight: bold; text-decoration: underline;" th:text="${envName}">{Link xem tài liệu}</a>
                         </p>
 
                         <!-- BƯỚC 2 -->
                         <p style="margin-top: 0; margin-bottom: 8px;">
-                            <b>Bước 2/</b> <b style="color: #2E6CF6; font-style: italic;">Step 2:</b>
-                            Nhập mã truy cập để xem và ký/xác nhận tài liệu/ <span style="color: #2E6CF6; font-style: italic;">Using this code to access for further process: </span>
+                            <b style="text-decoration: underline;">Bước 2/</b> <b style="color: #2E6CF6; font-style: italic; text-decoration: underline;">Step 2</b>:
+                            Nhập mã truy cập để xem và ký/xác nhận tài liệu/ <span style="color: #2E6CF6; font-style: italic;">Using this code to access for further process</span>:
                             <b th:text="${password}">{Mã truy cập}</b>
                         </p>
 
                         <!-- BƯỚC 3 -->
                         <p style="margin-top: 0; margin-bottom: 16px;">
-                            <b>Bước 3/</b> <b style="color: #2E6CF6; font-style: italic;">Step 3:</b>
+                            <b style="text-decoration: underline;">Bước 3/</b> <b style="color: #2E6CF6; font-style: italic; text-decoration: underline;">Step 3</b>:
                             Chuẩn bị CCCD để thực hiện eKYC theo hướng dẫn hoặc xem thêm chi tiết tại 
                             <a href="#" style="color: #D90000; font-weight: bold; text-decoration: underline;">Hướng Dẫn Ký Tài Liệu Trực Tuyến</a> 
                             để hoàn tất quy trình/ 
                             <span style="color: #2E6CF6; font-style: italic;">Prepare your ID Card/Passport and follow the instructions to complete the eKYC verification process or refer to the </span>
                             <a href="#" style="color: #D90000; font-weight: bold; font-style: italic; text-decoration: underline;">How to process eSign</a> 
-                            <span style="color: #2E6CF6; font-style: italic;">to complete the signing process.</span>
+                            <span style="color: #2E6CF6; font-style: italic;">to complete the signing process</span>.
                         </p>
 
                     </div>
@@ -71,14 +71,14 @@
 
                     <!-- LƯU Ý / IMPORTANT -->
                     <p style="margin-top: 20px; margin-bottom: 20px;">
-                        <b style="color: #D90000; text-decoration: underline;">Lưu ý</b><b>/ </b><b style="color: #D90000; font-style: italic; text-decoration: underline;">Important</b><b>: </b>
+                        <b style="color: #D90000; text-decoration: underline;">Lưu ý/ <span style="font-style: italic;">Important</span></b>:
                         Hệ thống sẽ tự động vô hiệu hóa quy trình sau thời hạn 30 ngày kể từ ngày bắt đầu nên Anh/chị vui lòng hoàn tất việc ký/xác nhận trước thời hạn trên hoặc liên hệ Phòng Dịch vụ Nhân sự để được hỗ trợ (nếu cần)/ 
-                        <span style="color: #2E6CF6; font-style: italic;">The process will be automatically deactivated by the system 30 days after its initiation date. Please ensure that you complete the signing/confirmation process within this period. Should you require any assistance, please contact the PSS Team.</span>
+                        <span style="color: #2E6CF6; font-style: italic;">The process will be automatically deactivated by the system 30 days after its initiation date. Please ensure that you complete the signing/confirmation process within this period. Should you require any assistance, please contact the PSS Team</span>.
                     </p>
 
                     <!-- CHỮ KÝ TRÂN TRỌNG -->
                     <p style="margin-top: 0; margin-bottom: 20px; line-height: 1.6;">
-                        Trân trọng/ <span style="color: #2E6CF6; font-style: italic;">Regards,</span><br>
+                        Trân trọng/ <span style="color: #2E6CF6; font-style: italic;">Regards</span>,<br>
                         Phòng Dịch Vụ Nhân Sự/ <span style="color: #2E6CF6; font-style: italic;">PSS Department</span><br>
                         <b>Home Credit Vietnam</b>
                     </p>

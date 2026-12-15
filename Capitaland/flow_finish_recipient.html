@@ -22,12 +22,16 @@
                 <div style="margin: 0 36px 32px 36px; font-family: Arial, sans-serif; font-size: 14px; line-height: 22px; color: rgba(0, 32, 77, 0.9);">
                   <h1 style="font-size: 21px; font-weight: 600; line-height: 28px; color: rgba(111, 44, 237, 1); margin: 0 0 12px 0;">Kính gửi Quý khách <span th:text="${rcpName}">Nguyễn Văn A</span>,</h1>
                   <p style="margin: 0 0 12px 0;"><b>CapitaLand Development Vietnam</b> trân trọng cảm ơn Quý Khách hàng đã lựa chọn đồng hành cùng dự án của chúng tôi tại thị trường Việt Nam.</p>
-                  <!-- Khảo sát: chỉ hiển thị khi recipientId = p_002_r_001 (logic giống recipient_start_recipient.html) -->
-                  <div th:if="${rcpId == 'p_002_r_001'}">
-                    <p style="margin: 0 0 16px 0; font-weight: bold;">Để hoàn tất quy trình, Quý khách vui lòng truy cập link sau để thực hiện khảo sát thông tin. Quý khách lưu ý, Thỏa thuận Ký quỹ chỉ được ghi nhận ký kết thành công sau khi Quý khách hoàn thành khảo sát này.</p>
-                    <div style="margin: 0 0 24px 0;"><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=WGeXB8aT70uz3FOGA9yRbvsd3ehjGcxFm-ixDC2MCV5UQk9ZMUlPMTBGRDJEWFBMTTJYSEVBRE5VUi4u" target="_blank"
-                        style="font-size: 14px; line-height: 22px; padding: 9px 16px; font-weight: 500; text-decoration: none; display: inline-block; cursor: pointer; background: linear-gradient(92.13deg, rgba(0, 189, 142, 0.12) -10.74%, rgba(64, 188, 254, 0.4) 47.33%, rgba(116, 85, 254, 0.2) 100.27%); color: #7F43EF;">Đánh giá quy trình ký kết</a></div>
-                  </div>
+                  <!-- Khảo sát: chỉ hiển thị khi party chứa người nhận (rcpId) có type = 'individual'
+                       Input: "parties": [ { "type": "individual", "recipients": [ { "id": "p_004_r_001" } ] } ]
+                       th:each chạy trước th:if -> th:if lọc từng phần tử; rcpId chỉ khớp 1 recipient nên khối hiện tối đa 1 lần -->
+                  <th:block th:each="p : ${parties}" th:if="${p.type == 'individual'}">
+                    <th:block th:each="r : ${p.recipients}" th:if="${r.id == rcpId}">
+                      <p style="margin: 0 0 16px 0; font-weight: bold;">Để hoàn tất quy trình, Quý khách vui lòng truy cập link sau để thực hiện khảo sát thông tin. Quý khách lưu ý, Thỏa thuận Ký quỹ chỉ được ghi nhận ký kết thành công sau khi Quý khách hoàn thành khảo sát này.</p>
+                      <div style="margin: 0 0 24px 0;"><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=WGeXB8aT70uz3FOGA9yRbvsd3ehjGcxFm-ixDC2MCV5UQk9ZMUlPMTBGRDJEWFBMTTJYSEVBRE5VUi4u" target="_blank"
+                          style="font-size: 14px; line-height: 22px; padding: 9px 16px; font-weight: 500; text-decoration: none; display: inline-block; cursor: pointer; background: linear-gradient(92.13deg, rgba(0, 189, 142, 0.12) -10.74%, rgba(64, 188, 254, 0.4) 47.33%, rgba(116, 85, 254, 0.2) 100.27%); color: #7F43EF;">Đánh giá quy trình ký kết</a></div>
+                    </th:block>
+                  </th:block>
                   <p style="margin: 0 0 12px 0;">Quý khách có thể truy cập và tải xuống tài liệu đã ký theo thông tin dưới đây:</p>
                   <div style="background: rgba(237, 242, 253, 1); text-align: center; padding: 24px 32px; margin: 0 0 16px 0;">
                     <!-- Dự án: docTypeCode nằm trong header (input: "header": { "docTypeCode": 811 }), kiểu số
@@ -47,7 +51,7 @@
                         <br>
                         <span style="color: rgba(0, 0, 0, 1); font-weight: 600;">Fullton Regal</span>
                       </div>
-                      <div th:if="${dtc == null || dtc == '811'}" style=" font-size: 15px; line-height: 22px; text-align: left; margin-bottom: 15px;">
+                      <div th:if="${dtc == null || dtc == '835'}" style=" font-size: 15px; line-height: 22px; text-align: left; margin-bottom: 15px;">
                         <span style=" color: rgba(66, 66, 66, 1); font-weight: 500;">Dự án:</span>
                         <br>
                         <span style="color: rgba(0, 0, 0, 1); font-weight: 600;">Maison Privée</span>
@@ -59,19 +63,14 @@
                       <span style="color: rgba(0, 0, 0, 1); font-weight: 600;"
                           th:with="nameEnv=(@{|${envName}|})" th:text="${nameEnv}">Hợp đồng công nghệ thông 2019</span>
                     </div>
-                    <div th:if="${baseUrlInternal == 'null' || baseUrlInternal == null }">
-                      <div style=" font-size: 15px; line-height: 22px; text-align: left; margin-bottom: 15px;">
+                    <div style=" font-size: 15px; line-height: 22px; text-align: left; margin-bottom: 15px;">
                         <span style=" color: rgba(66, 66, 66, 1); font-weight: 500;">Mã truy cập:</span>
                         <br>
                         <span style="color: rgba(0, 0, 0, 1); font-weight: 600;"
                             th:with="code=(@{|${password}|})" th:text="${code}">fptsoft</span>
                       </div>
                       <div><a style=" font-size: 14px; line-height: 22px; padding: 9px 16px; font-weight: 500; text-decoration: none; margin-bottom: 0; display: inline-block; cursor: pointer; background: linear-gradient(92.13deg, rgba(0, 189, 142, 0.12) -10.74%, rgba(64, 188, 254, 0.4) 47.33%, rgba(116, 85, 254, 0.2) 100.27%); color: #7F43EF;"
-                          th:with="url=(@{|${baseUrl}/fi/${envId}/${rcpId}/act|})" th:href="${url}">Truy cập tài liệu</a></div>
-                    </div>
-                    <div th:if="${baseUrlInternal != 'null' && baseUrlInternal != null }">
-                      <div><a style=" font-size: 14px; line-height: 22px; padding: 9px 16px; font-weight: 500; text-decoration: none; margin-bottom: 0; display: inline-block; cursor: pointer; background: linear-gradient(92.13deg, rgba(0, 189, 142, 0.12) -10.74%, rgba(64, 188, 254, 0.4) 47.33%, rgba(116, 85, 254, 0.2) 100.27%); color: #7F43EF;"
-                          th:href="@{|${baseUrlInternal}|}">Truy cập tài liệu</a></div>
+                          th:with="url=(@{|${baseUrl}/fi/${envId}/${rcpId}/act|})" th:href="${url}">Truy cập tài liệu</a>
                     </div>
                   </div>
                   <p style="margin: 0;">Trân trọng cảm ơn sự tin tưởng và hợp tác của Quý khách.</p>
