@@ -21,21 +21,36 @@
                   <td class="wrapper" style="font-family: sans-serif; font-size: 12px; vertical-align: top; box-sizing: border-box;padding-bottom: 0;">
                     <table style="border-collapse: separate; mso-table-lspace: 0pt; mso-table-rspace: 0pt; width: 100%;">
                       <tr>
-                        <td style="font-family: sans-serif; font-size: 12px; vertical-align: top;">
+                        <!-- dtc = docTypeCode dạng chuỗi (null khi header / header.docTypeCode null). Dùng cho Khảo sát bên dưới -->
+                        <td style="font-family: sans-serif; font-size: 12px; vertical-align: top;"
+                            th:with="dtc=${header?.docTypeCode == null ? null : #strings.toString(header.docTypeCode)}">
                           <div style="gap: 8px; margin: 0 35px 16px 36px;">
                             <h1 style=" font-size: 21px; font-weight: 600; line-height: 24px; text-align: left; color: rgba(111, 44, 237, 1); margin-bottom: 8px; margin-top: 0;">Kính gửi Quý khách <span th:text="${rcpName}">Nguyễn Văn A</span>,</h1>
                             <div style=" font-size: 14px; font-weight: 400; line-height: 22px; text-align: left; color: rgba(0, 32, 77, 0.9); ">
                               <b>CapitaLand Development Vietnam</b> trân trọng cảm ơn Quý Khách hàng đã lựa chọn đồng hành cùng dự án của chúng tôi tại thị trường Việt Nam.
                               <br>
                               <span>Để hoàn tất quy trình, kính đề nghị Quý khách hàng truy cập và hoàn thiện tài liệu theo thông tin dưới đây.</span>
-                              <br th:if="${rcpId == 'p_002_r_001'}">
-                              <span th:if="${rcpId == 'p_002_r_001'}">Quý khách vui lòng dành chút thời gian đánh giá quy trình ký kết:</span>
+                              <!-- Khảo sát (câu dẫn): cùng điều kiện với nút khảo sát bên dưới -->
+                              <th:block th:each="p : ${parties}" th:if="${p.type == 'individual' and dtc == '811'}">
+                                <th:block th:each="r : ${p.recipients}" th:if="${r.id == rcpId}">
+                                  <br>
+                                  <span>Quý khách vui lòng dành chút thời gian đánh giá quy trình ký kết:</span>
+                                </th:block>
+                              </th:block>
                             </div>
                            </div>
-                          <!-- Đường dẫn đánh giá ký kết: chỉ hiển thị khi recipientId = p_002_r_001 -->
-                          <div th:if="${rcpId == 'p_002_r_001'}" style="font-size: 14px; line-height: 22px; text-align: left; color: rgba(0, 32, 77, 0.9); margin: 0 35px 35px 36px;">
-                            <a href="https://forms.office.com/r/eAnXHug5K3?origin=lprLink" style="font-size: 14px; line-height: 22px; padding: 9px 16px; font-weight: 500; text-decoration: none; display: inline-block; cursor: pointer; background: linear-gradient(92.13deg, rgba(0, 189, 142, 0.12) -10.74%, rgba(64, 188, 254, 0.4) 47.33%, rgba(116, 85, 254, 0.2) 100.27%); color: #7F43EF;">Đánh giá quy trình ký kết</a>
-                          </div>
+                          <!-- Khảo sát: giống flow_finish_recipient - chỉ hiển thị khi party chứa người nhận (rcpId) có type = 'individual'
+                               VÀ docTypeCode = 811 (Escrow Agreement_Maison Privée).
+                               Mã khác (779 Orchard Collection - Quotation, 782 Escrow Agreement_Orchard Collection, ...) -> không có khảo sát
+                               Input: "parties": [ { "type": "individual", "recipients": [ { "id": "p_004_r_001" } ] } ]
+                               th:each chạy trước th:if -> th:if lọc từng phần tử; rcpId chỉ khớp 1 recipient nên khối hiện tối đa 1 lần -->
+                          <th:block th:each="p : ${parties}" th:if="${p.type == 'individual' and dtc == '811'}">
+                            <th:block th:each="r : ${p.recipients}" th:if="${r.id == rcpId}">
+                              <div style="font-size: 14px; line-height: 22px; text-align: left; color: rgba(0, 32, 77, 0.9); margin: 0 35px 35px 36px;">
+                                <a href="https://forms.office.com/r/eAnXHug5K3?origin=lprLink" style="font-size: 14px; line-height: 22px; padding: 9px 16px; font-weight: 500; text-decoration: none; display: inline-block; cursor: pointer; background: linear-gradient(92.13deg, rgba(0, 189, 142, 0.12) -10.74%, rgba(64, 188, 254, 0.4) 47.33%, rgba(116, 85, 254, 0.2) 100.27%); color: #7F43EF;">Đánh giá quy trình ký kết</a>
+                              </div>
+                            </th:block>
+                          </th:block>
                           <div style="background: rgba(237, 242, 253, 1);margin-bottom: 16px;text-align: center; padding: 24px 32px; margin: 0 37px 35px 34px;">
                             <!-- Dự án: chỉ hiển thị khi docTypeCode = 779 (docTypeCode nằm trong header, kiểu Long) -->
                             <div th:if="${header?.docTypeCode != null && #strings.toString(header.docTypeCode) == '779'}" style=" font-size: 15px; line-height: 22px; text-align: left; margin-bottom: 15px;">

@@ -3,9 +3,7 @@
     Template : recipient_start / recipient
     Khách hàng: Home Credit Vietnam (HCVN)
     Gửi khi  : đến phiên xử lý của người ký trong luồng
-    Biến     : rcpName, envName, baseUrl, envId, rcpId, password, baseUrlInternal
-    TODO     : gắn link cho "Hướng Dẫn Ký Tài Liệu Trực Tuyến" và "trang Trợ giúp" khi HCVN cung cấp
--->
+    Biến     : rcpName, envName, baseUrl, envId, rcpId, password, baseUrlInternal-->
 <html>
 
 <head>
@@ -52,21 +50,36 @@
                         <p style="margin-top: 0; margin-bottom: 16px;">
                             <b>Bước 3/</b> <b style="color: #2E6CF6; font-style: italic;">Step 3:</b>
                             Chuẩn bị CCCD để thực hiện eKYC theo hướng dẫn hoặc xem thêm chi tiết tại 
-                            <a href="#" style="color: #D90000; font-weight: bold; text-decoration: underline;">Hướng Dẫn Ký Tài Liệu Trực Tuyến</a> 
+                            <a href="https://drive.google.com/file/d/1ByUOKz_5CTw6z53aUFt06iICv-sQtY0G/view?usp=sharing" target="_blank" style="color: #D90000; font-weight: bold; text-decoration: underline;">Hướng Dẫn Ký Tài Liệu Trực Tuyến</a> 
                             để hoàn tất quy trình/ 
                             <span style="color: #2E6CF6; font-style: italic;">Prepare your ID Card/Passport and follow the instructions to complete the eKYC verification process or refer to the </span>
-                            <a href="#" style="color: #D90000; font-weight: bold; font-style: italic; text-decoration: underline;">How to process eSign</a> 
+                            <a href="https://drive.google.com/file/d/1ByUOKz_5CTw6z53aUFt06iICv-sQtY0G/view?usp=sharing" target="_blank" style="color: #D90000; font-weight: bold; font-style: italic; text-decoration: underline;">How to process eSign</a> 
                             <span style="color: #2E6CF6; font-style: italic;">to complete the signing process.</span>
                         </p>
 
                     </div>
 
-                    <!-- NGƯỜI KÝ NỘI BỘ: TRUY CẬP TRỰC TIẾP -->
+                    <!-- NGƯỜI KÝ NỘI BỘ: 2 BƯỚC (KHÔNG CÓ MÃ TRUY CẬP) -->
                     <div th:if="${baseUrlInternal != 'null' && baseUrlInternal != null}">
-                        <p style="margin-top: 0; margin-bottom: 16px;">
-                            <b>Truy cập vào link/</b> <b style="color: #2E6CF6; font-style: italic;">Access to: </b>
+
+                        <!-- BƯỚC 1 -->
+                        <p style="margin-top: 0; margin-bottom: 8px;">
+                            <b>Bước 1/</b> <b style="color: #2E6CF6; font-style: italic;">Step 1:</b>
+                            Truy cập vào link/ <span style="color: #2E6CF6; font-style: italic;">Access to: </span>
                             <a th:with="urlInternal=(@{|${baseUrlInternal}|})" th:href="${urlInternal}" style="color: #2E6CF6; font-weight: bold; text-decoration: underline;" th:text="${envName}">{Link xem tài liệu}</a>
                         </p>
+
+                        <!-- BƯỚC 2 -->
+                        <p style="margin-top: 0; margin-bottom: 16px;">
+                            <b>Bước 2/</b> <b style="color: #2E6CF6; font-style: italic;">Step 2:</b>
+                            Chuẩn bị CCCD để thực hiện eKYC theo hướng dẫn hoặc xem thêm chi tiết tại
+                            <a href="https://drive.google.com/file/d/1ByUOKz_5CTw6z53aUFt06iICv-sQtY0G/view?usp=sharing" target="_blank" style="color: #D90000; font-weight: bold; text-decoration: underline;">Hướng Dẫn Ký Tài Liệu Trực Tuyến</a>
+                            để hoàn tất quy trình/
+                            <span style="color: #2E6CF6; font-style: italic;">Prepare your ID Card/Passport and follow the instructions to complete the eKYC verification process or refer to the </span>
+                            <a href="https://drive.google.com/file/d/1ByUOKz_5CTw6z53aUFt06iICv-sQtY0G/view?usp=sharing" target="_blank" style="color: #D90000; font-weight: bold; font-style: italic; text-decoration: underline;">How to process eSign</a>
+                            <span style="color: #2E6CF6; font-style: italic;">to complete the signing process.</span>
+                        </p>
+
                     </div>
 
                     <!-- LƯU Ý / IMPORTANT -->
@@ -104,10 +117,10 @@
                         <a href="mailto:VN.HRSS.Supports@homecredit.vn" style="color: #000000; text-decoration: underline;">VN.HRSS.Supports@homecredit.vn</a>/ 
                         <span style="color: #2E6CF6; font-style: italic;">If you need any amendments or questions regarding the content of the document, please contact the PSS Team via </span>
                         <a href="mailto:VN.HRSS.Supports@homecredit.vn" style="color: #2E6CF6; font-style: italic; text-decoration: underline;">VN.HRSS.Supports@homecredit.vn</a>.<br>
-                        Nếu bạn gặp sự cố khi ký tài liệu, vui lòng truy cập 
-                        <a href="#" style="color: #000000; text-decoration: underline;">trang Trợ giúp</a>/ 
-                        <span style="color: #2E6CF6; font-style: italic;">If you experience any issues while signing the document, please visit the </span>
-                        <a href="#" style="color: #2E6CF6; font-style: italic; text-decoration: underline;">Help Center</a>.
+                        Nếu bạn gặp sự cố khi ký tài liệu, vui lòng liên hệ tổng đài
+                        <a href="tel:1900636121" style="color: #000000; text-decoration: underline;">1900 636 121</a> nhánh 2/
+                        <span style="color: #2E6CF6; font-style: italic;">If you experience any issues while signing the document, please contact the hotline </span>
+                        <a href="tel:1900636121" style="color: #2E6CF6; font-style: italic; text-decoration: underline;">1900 636 121</a><span style="color: #2E6CF6; font-style: italic;"> (ext. 2)</span>
                     </p>
 
                 </td>

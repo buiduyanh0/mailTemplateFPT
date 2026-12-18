@@ -19,13 +19,18 @@
                   <img src="https://raw.githubusercontent.com/buiduyanh0/image-econtract/main/capitaland.png"
                       alt="CapitaLand Development" style="max-width: 40%; height: auto; min-height: 32px; padding: 24px 0;">
                 </div>
-                <div style="margin: 0 36px 32px 36px; font-family: Arial, sans-serif; font-size: 14px; line-height: 22px; color: rgba(0, 32, 77, 0.9);">
+                <!-- dtc = docTypeCode dạng chuỗi (input: "header": { "docTypeCode": 811 }, kiểu số);
+                     = null khi header hoặc header.docTypeCode null. Dùng cho Khảo sát + Dự án bên dưới -->
+                <div style="margin: 0 36px 32px 36px; font-family: Arial, sans-serif; font-size: 14px; line-height: 22px; color: rgba(0, 32, 77, 0.9);"
+                    th:with="dtc=${header?.docTypeCode == null ? null : #strings.toString(header.docTypeCode)}">
                   <h1 style="font-size: 21px; font-weight: 600; line-height: 28px; color: rgba(111, 44, 237, 1); margin: 0 0 12px 0;">Kính gửi Quý khách <span th:text="${rcpName}">Nguyễn Văn A</span>,</h1>
                   <p style="margin: 0 0 12px 0;"><b>CapitaLand Development Vietnam</b> trân trọng cảm ơn Quý Khách hàng đã lựa chọn đồng hành cùng dự án của chúng tôi tại thị trường Việt Nam.</p>
                   <!-- Khảo sát: chỉ hiển thị khi party chứa người nhận (rcpId) có type = 'individual'
+                       VÀ docTypeCode = 811 (Escrow Agreement_Maison Privée).
+                       Mã khác (779 Orchard Collection - Quotation, 782 Escrow Agreement_Orchard Collection, ...) -> không có khảo sát
                        Input: "parties": [ { "type": "individual", "recipients": [ { "id": "p_004_r_001" } ] } ]
                        th:each chạy trước th:if -> th:if lọc từng phần tử; rcpId chỉ khớp 1 recipient nên khối hiện tối đa 1 lần -->
-                  <th:block th:each="p : ${parties}" th:if="${p.type == 'individual'}">
+                  <th:block th:each="p : ${parties}" th:if="${p.type == 'individual' and dtc == '811'}">
                     <th:block th:each="r : ${p.recipients}" th:if="${r.id == rcpId}">
                       <p style="margin: 0 0 16px 0; font-weight: bold;">Để hoàn tất quy trình, Quý khách vui lòng truy cập link sau để thực hiện khảo sát thông tin. Quý khách lưu ý, Thỏa thuận Ký quỹ chỉ được ghi nhận ký kết thành công sau khi Quý khách hoàn thành khảo sát này.</p>
                       <div style="margin: 0 0 24px 0;"><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=WGeXB8aT70uz3FOGA9yRbvsd3ehjGcxFm-ixDC2MCV5UQk9ZMUlPMTBGRDJEWFBMTTJYSEVBRE5VUi4u" target="_blank"
@@ -34,13 +39,12 @@
                   </th:block>
                   <p style="margin: 0 0 12px 0;">Quý khách có thể truy cập và tải xuống tài liệu đã ký theo thông tin dưới đây:</p>
                   <div style="background: rgba(237, 242, 253, 1); text-align: center; padding: 24px 32px; margin: 0 0 16px 0;">
-                    <!-- Dự án: docTypeCode nằm trong header (input: "header": { "docTypeCode": 811 }), kiểu số
-                         dtc = docTypeCode dạng chuỗi; = null khi header hoặc header.docTypeCode null
+                    <!-- Dự án: dùng dtc khai báo ở div nội dung phía trên
                            779          -> Orchard Collection
                            778          -> Fullton Regal
                            811 / null   -> Maison Privée
                            mã khác      -> không hiển thị Dự án -->
-                    <th:block th:with="dtc=${header?.docTypeCode == null ? null : #strings.toString(header.docTypeCode)}">
+                    <th:block>
                       <div th:if="${dtc == '779'}" style=" font-size: 15px; line-height: 22px; text-align: left; margin-bottom: 15px;">
                         <span style=" color: rgba(66, 66, 66, 1); font-weight: 500;">Dự án:</span>
                         <br>
